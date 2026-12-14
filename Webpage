@@ -1,0 +1,506 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>The Fourth Dimension - Interactive Museum Display</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            line-height: 1.7;
+            color: #333;
+            background: #fff;
+        }
+
+        /* Navigation */
+        nav {
+            position: sticky;
+            top: 0;
+            background: #222;
+            padding: 15px 5%;
+            z-index: 100;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 22px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: #aaa;
+        }
+
+        /* Main content */
+        main {
+            max-width: 1000px;
+            margin: 50px auto;
+            padding: 0 30px;
+        }
+
+        header {
+            padding: 65px 0;
+            border-bottom: 1px solid #ddd;
+            margin-bottom: 50px;
+        }
+
+        header h1 {
+            font-size: 42px;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            color: #777;
+            font-size: 18px;
+        }
+
+        section {
+            margin-bottom: 65px;
+            scroll-margin-top: 85px;
+        }
+
+        h2 {
+            font-size: 28px;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 10px;
+            margin-bottom: 25px;
+        }
+
+        h3 {
+            font-size: 20px;
+            margin-top: 30px;
+        }
+
+        p {
+            max-width: 850px;
+        }
+
+        ul {
+            padding-left: 25px;
+        }
+
+        li {
+            margin-bottom: 10px;
+        }
+
+        /* Images */
+        .image-placeholder {
+            background: #eee;
+            border: 1px dashed #aaa;
+            padding: 45px 20px;
+            text-align: center;
+            color: #777;
+            margin: 25px 0;
+        }
+
+        .image-placeholder img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        /* Embedded videos */
+        .video-container {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%;
+            margin: 25px 0;
+        }
+
+        .video-container iframe {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* Footer */
+        footer {
+            background: #222;
+            color: white;
+            text-align: center;
+            padding: 35px 20px;
+            margin-top: 80px;
+        }
+
+        footer a {
+            color: white;
+            margin: 0 12px;
+        }
+
+        /* Print layout */
+        @media print {
+            nav {
+                display: none;
+            }
+
+            body {
+                font-size: 11pt;
+            }
+
+            main {
+                max-width: 100%;
+                margin: 0;
+                padding: 0;
+            }
+
+            header {
+                padding: 20px 0;
+            }
+
+            section {
+                break-inside: avoid;
+                margin-bottom: 35px;
+            }
+
+            footer {
+                background: white;
+                color: black;
+            }
+
+            footer a {
+                color: black;
+            }
+        }
+
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 32px;
+            }
+
+            nav {
+                gap: 12px;
+            }
+
+            nav a {
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <a href="#introduction">Introduction</a>
+        <a href="#problem">Problem Definition</a>
+        <a href="#requirements">Requirements</a>
+        <a href="#design">System Design</a>
+        <a href="#results">Results</a>
+        <a href="#showcase">Showcase</a>
+        <a href="#video">Demo Video</a>
+    </nav>
+
+
+    <main>
+
+        <!-- Introduction -->
+        <header id="introduction">
+
+            <h1>The Fourth Dimension</h1>
+
+            <p>An Adaptive Interactive Museum Display</p>
+
+            <p>
+                Exploring historical environments through
+                position-based interaction and immersive 3D projections.
+            </p>
+
+            <h3>Project Authors</h3>
+
+            <ul>
+                <li>Mark Louis Gerstrup</li>
+                <li>Oscar Devantier</li>
+                <li>Simonas Hesthaven</li>
+                <li>Thias Kochen-Hammer</li>
+                <li>Benjamin Blichfeldt</li>
+            </ul>
+
+        </header>
+
+
+        <!-- Why the project was made -->
+        <section id="why">
+
+            <h2>Why This Project Was Made</h2>
+
+            <p>
+                The motivation behind this project was to explore how interactive technologies could create more engaging and adaptive museum experiences. 
+                Museum visitors interact with exhibitions in different ways, with some moving quickly between displays (Streakers), while others spend more time exploring and engaging with the presented information (Strollers). 
+                Rather than providing a uniform experience for all visitors, this project aimed to investigate how an exhibition could adapt to these different behaviours.
+
+                Drawing inspiration from the Museum of Copenhagen and its historical representations of the city, the project sought to create an interactive museum experience combining motion tracking and forced perspective. 
+                Through this approach, the aim was to explore how visitors' movements and interactions could influence their experience, creating a more dynamic and personalized way of engaging with historical environments.
+            </p>
+
+        </section>
+
+
+        <!-- About the project -->
+        <section id="about">
+
+            <h2>About the Project</h2>
+
+            <p>
+                The Fourth Dimension is an adaptive interactive
+                museum display that allows visitors to explore
+                historical environments through their physical
+                position in the exhibition space.
+            </p>
+
+            <p>
+                By moving between different positions, visitors
+                can experience different historical periods.
+                The projected 3D environment changes according
+                to the visitor's location, creating an interactive
+                way of exploring how a place has changed over time.
+            </p>
+
+            <p>
+                The experience includes three historical scenes
+                representing different periods: 4000 BCE, 1130
+                and 1620.
+            </p>
+
+            <div class="image-placeholder">
+                [Insert a picture of the final installation here]
+            </div>
+
+        </section>
+
+
+        <!-- Problem Definition -->
+        <section id="problem">
+
+            <h2>Problem Definition</h2>
+
+            <h3>Context</h3>
+
+            <p>
+                [Describe the context of the project.
+                Discuss interactive museum exhibitions,
+                historical storytelling and how visitors
+                engage with museum displays.]
+            </p>
+
+
+            <h3>Original Problem</h3>
+
+            <p>
+                [Explain the original problem that motivated
+                the project. What limitations or challenges
+                did you identify in existing museum experiences?]
+            </p>
+
+
+            <h3>Research Problem</h3>
+
+            <p>
+                [Insert your final research question or
+                problem formulation here.]
+            </p>
+
+        </section>
+
+
+        <!-- Requirements -->
+        <section id="requirements">
+
+            <h2>Requirements</h2>
+
+            <p>
+                The project was developed around the following
+                requirements:
+            </p>
+
+            <ul>
+                <li>
+                    Allow visitors to interact with the experience
+                    through their physical position.
+                </li>
+
+                <li>
+                    Adapt the projected environment according
+                    to the visitor's location.
+                </li>
+
+                <li>
+                    Represent different historical periods
+                    through distinct 3D environments.
+                </li>
+
+                <li>
+                    Create clear and understandable transitions
+                    between historical scenes.
+                </li>
+
+                <li>
+                    Provide an intuitive experience suitable
+                    for museum visitors.
+                </li>
+            </ul>
+
+        </section>
+
+
+        <!-- System Design -->
+        <section id="design">
+
+            <h2>System Design</h2>
+
+            <p>
+                [Introduce the overall system architecture
+                and explain how the different components
+                work together.]
+            </p>
+
+
+            <h3>Position-Based Interaction</h3>
+
+            <p>
+                [Explain how visitor positioning is detected
+                and how it influences the experience.]
+            </p>
+
+            <div class="image-placeholder">
+                [Insert interaction system diagram]
+            </div>
+
+
+            <h3>Historical Environments</h3>
+
+            <p>
+                [Explain how the different historical
+                environments were designed and implemented.]
+            </p>
+
+            <div class="image-placeholder">
+                [Insert screenshots of the historical scenes]
+            </div>
+
+
+            <h3>Scene Transitions</h3>
+
+            <p>
+                [Explain how the transitions between historical
+                periods work and how the visual changes
+                are presented to the visitor.]
+            </p>
+
+            <div class="image-placeholder">
+                [Insert screenshots or diagrams of transitions]
+            </div>
+
+        </section>
+
+
+        <!-- Results -->
+        <section id="results">
+
+            <h2>Results</h2>
+
+            <p>
+                [Present the final outcome of the project.
+                Explain what was successfully implemented
+                and how the final experience addresses
+                the original requirements.]
+            </p>
+
+
+            <h3>Evaluation</h3>
+
+            <p>
+                [Describe the usability testing, evaluation
+                methods and the main findings.]
+            </p>
+
+            <div class="image-placeholder">
+                [Insert testing pictures, graphs or results]
+            </div>
+
+
+            <h3>Limitations</h3>
+
+            <p>
+                [Discuss limitations of the final system
+                and potential improvements.]
+            </p>
+
+        </section>
+
+
+        <!-- Showcase -->
+        <section id="showcase">
+
+            <h2>Showcase Demo</h2>
+
+            <p>
+                [Introduce the final interactive installation
+                and provide pictures showing the experience.]
+            </p>
+
+            <div class="image-placeholder">
+                [Insert final showcase pictures]
+            </div>
+
+        </section>
+
+
+        <!-- Demo Video -->
+        <section id="video">
+
+            <h2>Demo Video</h2>
+
+            <p>
+                Watch the demonstration of The Fourth Dimension
+                and its position-based interactive experience.
+            </p>
+
+            <!-- Replace with your YouTube video embed URL -->
+
+            <div class="video-container">
+                <iframe
+                    src="https://www.youtube.com/embed/VIDEO_ID"
+                    title="The Fourth Dimension Demo"
+                    allowfullscreen>
+                </iframe>
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer>
+
+        <p>
+            © 2026 The Fourth Dimension
+            · Adaptive Interactive Museum Display
+        </p>
+
+        <p>
+            <a href="#introduction">Home</a>
+            <a href="#problem">Project</a>
+            <a href="#design">System Design</a>
+            <a href="#results">Results</a>
+        </p>
+
+    </footer>
+
+</body>
+</html>
