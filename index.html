@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f1e7">
+  <meta name="description" content="P707: the design and implementation of an adaptive museum experience, using body tracking and visitor behaviour to distinguish Hare and Turtle visitor profiles.">
+  <title>P707 — History, at your pace.</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/dm-sans.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="assets/fonts/anton.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script-details.js" defer></script>
+  <script src="script.js" defer></script>
+  <script src="section-navigation.js" defer></script>
+  <script src="behaviour-model.js" defer></script>
+  <script src="behaviour-demo.js" defer></script>
+  <script src="font-toggle.js" defer></script>
+  <script src="perspective-model.js" defer></script>
+  <script src="perspective-demo.js" defer></script>
+  <script src="hero-video.js" defer></script>
+  <script src="word-game-model.js" defer></script>
+  <script src="word-game.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#introduction">Skip to project content</a>
+  <aside class="section-indicator" id="section-indicator" aria-label="Current section" hidden>
+    <span class="section-indicator-number" id="current-section-number">P707</span>
+    <span class="section-indicator-name" id="current-section-name">Front page</span>
+  </aside>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="P707 home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>P707<span class="brand-subtitle">An adaptive museum experience</span></a>
+    <nav aria-label="Main navigation"><a href="#contents">Contents</a><a href="#design">System design</a><a href="#results">Results</a></nav>
+    <button type="button" class="font-toggle" id="font-toggle" aria-label="Comic Sans mode" aria-pressed="false" disabled>Use Comic Sans</button>
+  </header>
+
+  <main>
+    <section class="hero hero-film" id="top" aria-labelledby="hero-title">
+      <video class="hero-background-video" id="hero-video" muted loop playsinline preload="metadata" poster="assets/images/showcase-video-poster.jpg" aria-hidden="true" tabindex="-1"><source src="assets/videos/hero-showcase.mp4" type="video/mp4"></video>
+      <div class="hero-shade" aria-hidden="true"></div>
+      <div class="hero-main">
+        <div class="hero-copy"><p class="eyebrow">An adaptive interactive museum display</p><h1 id="hero-title">THE FOURTH<br>DIMENSION.</h1></div>
+      </div>
+      <div class="hero-film-controls"><a href="#showcase-film">Watch the full showcase <span aria-hidden="true">↗</span></a><button type="button" id="hero-video-toggle" aria-controls="hero-video" hidden>Play background video</button></div>
+    </section>
+
+    <section class="contents section-shell" id="contents" aria-labelledby="contents-title">
+      <nav class="contents-list" aria-label="Project chapters">
+        <a class="contents-item is-available" href="#introduction"><span class="chapter-number">01</span><span>Introduction<small>The project &amp; its authors</small></span><span class="chapter-open" aria-hidden="true">+</span></a>
+        <a class="contents-item is-available" href="#why"><span class="chapter-number">02</span><span>Why this project was made<small>Motivation &amp; museum context</small></span><span class="chapter-open" aria-hidden="true">+</span></a>
+        <a class="contents-item is-available" href="#about"><span class="chapter-number">03</span><span>About the project<small>An adaptive museum display</small></span><span class="chapter-open" aria-hidden="true">+</span></a>
+        <a class="contents-item is-available" href="#problem"><span class="chapter-number">04</span><span>Problem definition<small>Context, challenge &amp; research focus</small></span><span class="chapter-open" aria-hidden="true">+</span></a>
+        <a class="contents-item is-available" href="#requirements"><span class="chapter-number">05</span><span>Requirements<small>What the experience should support</small></span><span class="chapter-open" aria-hidden="true">+</span></a>
+        <a class="contents-item is-available" href="#design"><span class="chapter-number">06</span><span>System design<small>Interaction, adaptation &amp; environments</small></span><span class="chapter-open" aria-hidden="true">+</span></a>
+        <a class="contents-item is-available" href="#results"><span class="chapter-number">07</span><span>Results<small>Evaluation &amp; limitations</small></span><span class="chapter-open" aria-hidden="true">+</span></a>
+        <a class="contents-item is-available" href="#showcase"><span class="chapter-number">08</span><span>Showcase demo<small>The final installation</small></span><span class="chapter-open" aria-hidden="true">+</span></a>
+        <a class="contents-item is-available" href="#video"><span class="chapter-number">09</span><span>Demo video<small>The experience in motion</small></span><span class="chapter-open" aria-hidden="true">+</span></a>
+      </nav>
+      <div class="contents-heading"><h2 id="contents-title">CONTENTS</h2></div>
+    </section>
+
+    <section class="document-section section-shell" id="introduction" aria-labelledby="introduction-title"><div class="document-heading"><p class="eyebrow">01 / Introduction</p><h2 id="introduction-title">THE FOURTH<br>DIMENSION.</h2></div><div class="document-copy"><p class="section-lead">An adaptive interactive museum display.</p><p>The Fourth Dimension explores historical environments through position-based interaction and head-coupled perspective. The installation uses visitors' movements and interactions to adapt the amount of information it presents.</p><h3>Project Authors</h3><ul class="author-list"><li>Mark Louis Gerstrup</li><li>Oscar Devantier</li><li>Simonas Hesthaven</li><li>Thias Kochen-Hammer</li><li>Benjamin Blichfeldt</li></ul></div></section>
+
+    <section class="document-section section-shell" id="why" aria-labelledby="why-title"><div class="document-heading"><p class="eyebrow">02 / Motivation</p><h2 id="why-title">WHY THIS<br>PROJECT<br>WAS MADE.</h2></div><div class="document-copy"><p>Visitors explore museum exhibitions at different paces. Some move quickly between displays, while others pause to read and explore the information in more detail. This project investigates how an exhibition can respond to those differences.</p><p>Inspired by the Museum of Copenhagen's historical representations of the city, the installation combines body tracking with head-coupled perspective. Its adaptive system uses observable behaviour to distinguish between Hare and Turtle visitor profiles.</p><p>Creating an adaptive experience is the design goal. The research evaluates whether the system categorises visitor behaviour correctly.</p></div></section>
+
+    <section class="document-section section-shell" id="about" aria-labelledby="about-title"><div class="document-heading"><p class="eyebrow">03 / The experience</p><h2 id="about-title">ABOUT<br>THE PROJECT.</h2></div><div class="document-copy"><p>The Fourth Dimension lets visitors explore historical environments through their physical position in the exhibition space.</p><p>Moving between trigger zones makes it possible to access interest points and travel between 4000 BCE, 1130 and 1620. Each period contains three interest points, giving nine information points across the experience.</p><p>A tutorial introduces movement, interest-point interaction and navigation between periods. Information is presented within the virtual world, with its density adapted to the visitor profile.</p></div></section>
+
+    <section class="document-section section-shell" id="problem" aria-labelledby="problem-title"><div class="document-heading"><p class="eyebrow">04 / The research problem</p><h2 id="problem-title">PROBLEM<br>DEFINITION.</h2></div><div class="document-copy"><h3>Context</h3><p>Interactive museum displays combine historical storytelling with opportunities to explore. Visitors differ in their pace, movement and time spent at information points.</p><h3>Original Problem</h3><p>A uniform amount of information does not account for these different visiting behaviours. The design challenge is to adapt the presentation without asking visitors to select a profile themselves.</p><h3 id="research-scope">Research Problem</h3><p>The research examines whether the adaptive system correctly classifies visitors as Hares or Turtles based on their observable behaviour. Engagement and learning outcomes are outside the evaluation scope.</p></div></section>
+
+    <section class="document-section section-shell" id="requirements" aria-labelledby="requirements-title"><div class="document-heading"><p class="eyebrow">05 / Design requirements</p><h2 id="requirements-title">REQUIREMENTS.</h2></div><div class="document-copy"><p>The project was developed around the following requirements:</p><ol class="requirement-list"><li>Allow visitors to interact through their physical position.</li><li>Adapt the projected view according to the visitor's location.</li><li>Represent historical periods through distinct 3D environments.</li><li>Create clear transitions between historical scenes.</li><li>Provide an intuitive experience suitable for museum visitors.</li></ol></div></section>
+
+    <section class="adaptive-section" id="design" aria-labelledby="adaptive-title">
+      <div class="section-shell">
+        <div class="section-meta"><span>06 / SYSTEM DESIGN</span><a href="#contents">Back to contents <span aria-hidden="true">−</span></a></div>
+        <div class="chapter-heading"><h2 id="adaptive-title">SYSTEM<br>DESIGN.</h2><div class="chapter-intro"><p class="eyebrow">Reading the visitor</p><p>Reading time, revisits and movement through the interest points inform a point-based system. As visitors interact with the environment, their accumulated points determine whether the experience presents a shorter or more detailed version of the information.</p></div></div>
+
+
+        <section class="points-section" id="behaviour-points" aria-label="Visitor profiles and behaviour tracking" data-profile="hare" data-information="concise">
+          <div class="tracking-overview" id="adaptive-system">
+          <div class="profile-list">
+            <article class="visitor-profile"><div class="profile-heading"><h4>THE HARE</h4></div><p>Moves through the experience more quickly and spends less time reading at interest points.</p></article>
+            <article class="visitor-profile"><div class="profile-heading"><h4>THE TURTLE</h4></div><p>Stays longer at interest points and spends more time exploring the available information.</p></article>
+          </div>
+          <p class="tracking-introduction">Drawing on related research, the system tracks three aspects of visitor behaviour.</p>
+          <div class="points-rules">
+            <article><h4>Dwell duration</h4><p>Time spent at an Interest Point.</p><ul><li><span class="point-change">+2</span><span>Complete the IP's reading timer.</span></li><li><span class="point-change">−3</span><span>Leave before the reading timer completes.</span></li></ul><p class="points-rule-note">Rewards are recorded once per IP state. Completing a previously abandoned IP also refunds its early-exit penalty.</p></article>
+            <article><h4>Exhibit revisits</h4><p>Returns to a previously visited IP.</p><ul><li><span class="point-change">+</span><span>Return after the cooldown to receive the configured re-entry bonus.</span></li><li><span class="point-change">0</span><span>Return too soon: no additional revisit bonus.</span></li></ul><p class="points-rule-note">Revisiting does not itself deduct points. The bonus amount is configured per IP.</p></article>
+            <article><h4>Exhibition coverage</h4><p>How many of the three IPs in a scene are visited.</p><ul><li><span class="point-change">+1</span><span>Enter an IP for the first time.</span></li><li><span class="point-change">−1</span><span>For each IP skipped when leaving the scene.</span></li></ul><p class="points-rule-note">Visit 0, 1, 2 or 3 IPs: the scene-exit penalty is −3, −2, −1 or 0 points.</p></article>
+          </div>
+          </div>
+          <figure class="system-flow-figure" aria-labelledby="system-flow-caption">
+            <div class="system-flow-diagram" role="img" aria-label="Azure Kinect DK tracks dwell time, interaction frequency and returns to a section. These behaviours feed the point-based classification system, which classifies the visitor as a Turtle or Hare and adapts the Interest Points.">
+              <p class="eyebrow flow-kicker" aria-hidden="true">From behaviour to adaptation</p>
+              <div class="flow-node flow-tracker" aria-hidden="true">Azure Kinect DK</div>
+              <svg class="flow-connectors" viewBox="0 0 600 48" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M300 0 V16 M100 42 V16 H500 V42 M300 16 V42 M94 36 L100 42 L106 36 M294 36 L300 42 L306 36 M494 36 L500 42 L506 36"/></svg>
+              <div class="flow-node flow-behaviour" aria-hidden="true">Dwell time</div>
+              <div class="flow-node flow-behaviour" aria-hidden="true">Interaction frequency</div>
+              <div class="flow-node flow-behaviour" aria-hidden="true">Return to section</div>
+              <svg class="flow-connectors" viewBox="0 0 600 48" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M100 0 V16 H500 V0 M300 0 V42 M294 36 L300 42 L306 36"/></svg>
+              <div class="flow-node flow-classification" aria-hidden="true">Point-based classification system</div>
+              <svg class="flow-connectors" viewBox="0 0 600 48" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M300 0 V16 M150 42 V16 H450 V42 M144 36 L150 42 L156 36 M444 36 L450 42 L456 36"/></svg>
+              <div class="flow-node flow-profile" aria-hidden="true">Turtle</div>
+              <div class="flow-node flow-profile" aria-hidden="true">Hare</div>
+              <svg class="flow-connectors" viewBox="0 0 600 48" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M150 0 V16 H450 V0 M300 16 V42 M294 36 L300 42 L306 36"/></svg>
+              <div class="flow-node flow-output" aria-hidden="true">Adaptive Interest Points</div>
+            </div>
+            <figcaption id="system-flow-caption">High-level system overview: tracked visitor behaviour feeds the points system, which determines the Hare or Turtle profile and adapts the information at Interest Points.</figcaption>
+          </figure>
+          <div class="visitor-model-demo">
+            <div class="score-control">
+              <p class="eyebrow">Explore the adaptation</p><label for="visitor-score">Visitor score</label>
+              <div class="score-readout"><output id="visitor-score-value" for="visitor-score">-1.5</output><div><p id="visitor-profile">Hare</p></div></div>
+              <div class="score-slider-wrap"><input type="range" id="visitor-score" class="behaviour-range" min="-3" max="5" step="0.01" value="-1.5" aria-describedby="score-boundary-note" disabled><span class="score-zero-marker" aria-hidden="true"></span><div class="score-axis" aria-hidden="true"><span>−3</span><span>0</span><span>+5</span></div></div>
+              <div class="score-side-labels"><span>Hare</span><span>Turtle</span></div>
+              <p class="score-boundary-note" id="score-boundary-note">Zero marks the boundary. Drag the score to see how classification and waiting time change.</p>
+              <div class="score-presets"><span>Try a score</span><button type="button" data-score-preset="-3">−3</button><button type="button" data-score-preset="-1">−1</button><button type="button" data-score-preset="-0.01">−0.01</button><button type="button" data-score-preset="5">+5</button></div>
+              <div class="required-wait"><span>Detailed information after</span><output id="visitor-wait" for="visitor-score">23 seconds</output></div>
+            </div>
+            <div class="ip-preview">
+              <div class="ip-preview-top"><p class="eyebrow">Interest Point preview</p></div>
+              <h4 id="ip-preview-title">Concise information</h4><p id="ip-preview-description">A Hare starts with the concise version. Remaining at this IP for the required time reveals the detailed version.</p>
+              <div class="ip-countdown-wrap"><span>Time until detailed information</span><output id="ip-countdown" role="timer" aria-live="off">00:23</output></div>
+              <progress id="ip-wait-progress" max="1" value="0" aria-label="Progress towards detailed information"></progress><p id="ip-progress-text">Ready to enter. Required wait: 23 seconds.</p>
+              <div class="ip-demo-buttons"><button type="button" id="ip-enter" disabled>Enter interest point</button><button type="button" id="ip-reset" disabled>Reset visit</button></div>
+              <p id="points-feedback" class="visually-hidden" role="status" aria-live="polite"></p>
+            </div>
+          </div>
+          <noscript><p>Enable JavaScript to adjust the visitor score and try the timer.</p></noscript>
+        </section>
+        <section class="implementation-overview" id="system-overview" aria-labelledby="system-overview-title">
+        <div class="design-subheading"><h3 id="system-overview-title">System overview</h3><p>Unity connects Kinect body tracking to spatial trigger zones and seven core scripts. Hover or select a component for an overview, or use its Read script button to explore the implementation.</p></div>
+        <div class="system-explorer">
+          <div class="system-canvas" role="group" aria-label="Interactive system architecture. Input components connect to Unity scripts for categorisation, information, scene changes and saved data." aria-describedby="diagram-description">
+            <div class="diagram-band input-band"><span>INPUT LAYER</span></div><div class="diagram-band output-band"><span>UNITY LOGIC &amp; OUTPUT</span></div>
+            <svg class="connections" aria-hidden="true" focusable="false"><defs><marker id="connection-tip" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="context-stroke" stroke-width="1.5"/></marker></defs></svg>
+            <div class="diagram-component node-player"><button type="button" class="system-node" data-component="player" aria-pressed="false" aria-controls="component-detail"><span class="node-icon" aria-hidden="true">◯</span><strong>Visitor</strong><small>Physical movement</small></button><button type="button" class="component-read" data-script-component="player" aria-haspopup="dialog" aria-controls="script-reader" disabled>Read script</button></div>
+            <div class="diagram-component node-setup"><button type="button" class="system-node" data-component="setup" aria-pressed="false" aria-controls="component-detail"><span class="node-kicker">TRACKING</span><strong>Technical setup</strong><small>Kinect &amp; player body</small></button><button type="button" class="component-read" data-script-component="setup" aria-haspopup="dialog" aria-controls="script-reader" disabled>Read script</button></div>
+            <div class="diagram-component node-interest"><button type="button" class="system-node" data-component="interest" aria-pressed="false" aria-controls="component-detail"><span class="node-kicker">COLLIDER</span><strong>Interest point</strong><small>Enter, stay, exit</small></button><button type="button" class="component-read" data-script-component="interest" aria-haspopup="dialog" aria-controls="script-reader" disabled>Read script</button></div>
+            <div class="diagram-component node-movement"><button type="button" class="system-node" data-component="movement" aria-pressed="false" aria-controls="component-detail"><span class="node-kicker">COLLIDER</span><strong>Time travel</strong><small>Move forward / back</small></button><button type="button" class="component-read" data-script-component="movement" aria-haspopup="dialog" aria-controls="script-reader" disabled>Read script</button></div>
+            <div class="diagram-component node-stats"><button type="button" class="system-node is-active" data-component="stats" aria-pressed="true" aria-controls="component-detail"><span class="node-kicker">SCRIPT</span><strong>PlayerStats</strong><small>Score &amp; visitor type</small></button><button type="button" class="component-read" data-script-component="stats" aria-haspopup="dialog" aria-controls="script-reader" disabled>Read script</button></div>
+            <div class="diagram-component node-categorize"><button type="button" class="system-node" data-component="categorize" aria-pressed="false" aria-controls="component-detail"><span class="node-kicker">SCRIPT</span><strong>CategorizeUserPoint</strong><small>Bonuses &amp; penalties</small></button><button type="button" class="component-read" data-script-component="categorize" aria-haspopup="dialog" aria-controls="script-reader" disabled>Read script</button></div>
+            <div class="diagram-component node-save"><button type="button" class="system-node" data-component="save" aria-pressed="false" aria-controls="component-detail"><span class="node-kicker">SCRIPT</span><strong>SaveData</strong><small>Persistent records</small></button><button type="button" class="component-read" data-script-component="save" aria-haspopup="dialog" aria-controls="script-reader" disabled>Read script</button></div>
+            <div class="diagram-component node-trigger"><button type="button" class="system-node" data-component="trigger" aria-pressed="false" aria-controls="component-detail"><span class="node-kicker">SCRIPT</span><strong>PlayZoneTrigger</strong><small>Zone events &amp; timing</small></button><button type="button" class="component-read" data-script-component="trigger" aria-haspopup="dialog" aria-controls="script-reader" disabled>Read script</button></div>
+            <div class="diagram-component node-receiver"><button type="button" class="system-node" data-component="receiver" aria-pressed="false" aria-controls="component-detail"><span class="node-kicker">SCRIPT</span><strong>ZoneReceiver</strong><small>Information visibility</small></button><button type="button" class="component-read" data-script-component="receiver" aria-haspopup="dialog" aria-controls="script-reader" disabled>Read script</button></div>
+            <div class="diagram-component node-scene"><button type="button" class="system-node" data-component="scene" aria-pressed="false" aria-controls="component-detail"><span class="node-kicker">SCRIPT</span><strong>SceneSwitcher</strong><small>Change historical scene</small></button><button type="button" class="component-read" data-script-component="scene" aria-haspopup="dialog" aria-controls="script-reader" disabled>Read script</button></div>
+            <div class="diagram-component node-year"><button type="button" class="system-node" data-component="year" aria-pressed="false" aria-controls="component-detail"><span class="node-kicker">SCRIPT</span><strong>NumberCounter</strong><small>Update displayed year</small></button><button type="button" class="component-read" data-script-component="year" aria-haspopup="dialog" aria-controls="script-reader" disabled>Read script</button></div>
+          </div>
+
+          <aside class="component-detail" id="component-detail" aria-labelledby="detail-title">
+            <div class="detail-topline"><span id="detail-category">CLASSIFICATION</span><span class="detail-symbol" aria-hidden="true">+</span></div>
+            <div class="detail-content" tabindex="0" aria-label="Selected component explanation" aria-live="polite" aria-atomic="true"><h4 id="detail-title">PlayerStats</h4><p id="detail-summary" class="detail-summary">The system's shared visitor state.</p><p id="detail-description">Maintains the shared score and Hare/Turtle classification, clamps points to configurable limits, and manages scene-specific scores. First forward visits halve the previous score; revisits restore the stored value.</p><div class="detail-connection"><span>CONNECTS TO</span><p id="detail-links">Visitor input · SaveData</p></div></div>
+            <p class="detail-footnote">Explore the connections.<br>Every component has a role.</p>
+          </aside>
+        </div>
+        <div class="diagram-caption"><p id="diagram-description">A redrawn overview of the architecture documented in the project. Lines show the connections between visitor input and the Unity components.</p><a href="assets/images/original-system-diagram.png" target="_blank" rel="noopener">View original diagram <span aria-hidden="true">+</span></a></div>
+        <noscript><p class="no-script-note">Enable JavaScript to explore component descriptions. The original diagram is available above.</p></noscript>
+
+        </section>
+        <section class="perspective-section" id="head-coupled-perspective" aria-labelledby="perspective-title">
+          <div class="design-subheading"><h3 id="perspective-title">Head-coupled<br>perspective.</h3><p>The projection acts as a window into another world. In the installation, Kinect tracks the visitor's head position and Unity adjusts the virtual camera, so moving sideways reveals a different view of the same environment.</p></div>
+          <div class="perspective-view-switch" role="group" aria-label="Perspective presentation">
+            <button type="button" data-perspective-view="demo" aria-pressed="true" aria-controls="perspective-demo" disabled>Try the perspective</button>
+            <button type="button" data-perspective-view="photos" aria-pressed="false" aria-controls="perspective-photos" disabled>Real installation</button>
+          </div>
+          <div id="perspective-demo">
+            <div class="perspective-viewport" id="perspective-viewport" tabindex="0" role="group" aria-label="Interactive perspective. Move your mouse or drag to look around. Arrow keys move the viewpoint; Home centres it." aria-describedby="perspective-hint">
+              <canvas id="perspective-canvas" width="1200" height="600" role="img" aria-label="A virtual room behind a fixed window. Objects at different depths shift as the viewpoint moves.">The interactive perspective requires a browser with Canvas support.</canvas>
+              <span class="perspective-window-label" aria-hidden="true">A window into the world</span>
+            </div>
+            <div class="perspective-controls"><p id="perspective-status" role="status" aria-live="polite">Mouse control. Move across the window to change your viewpoint.</p><div><button type="button" id="perspective-camera" aria-pressed="false" disabled>Enable webcam</button><button type="button" id="perspective-centre" disabled>Centre view</button></div></div>
+            <p class="perspective-hint" id="perspective-hint">Move sideways or up and down to look around the objects. You can also drag on touch screens or use the arrow keys. Optional webcam tracking follows your head; video is processed in your browser.</p>
+            <video id="perspective-video" autoplay muted playsinline hidden></video>
+          </div>
+          <div id="perspective-photos" hidden>
+            <figure class="perspective-installation"><a id="perspective-photo-link" href="assets/images/installation-4000-bce.png" target="_blank" rel="noopener" aria-label="View the full-size installation photograph (opens in a new tab)"><img id="perspective-photo" src="assets/images/installation-4000-bce.png" width="1362" height="876" alt="A visitor exploring the projected 4000 BCE woodland environment in the real installation." loading="lazy" decoding="async"><span class="photo-view-hint" aria-hidden="true">View full size +</span></a><figcaption id="perspective-photo-caption">4000 BCE / A visitor exploring the projected environment.</figcaption></figure>
+            <div class="perspective-photo-switch" role="group" aria-label="Installation photographs"><button type="button" data-perspective-photo="4000" aria-pressed="true">4000 BCE</button><button type="button" data-perspective-photo="1130" aria-pressed="false">1130</button><button type="button" data-perspective-photo="1620" aria-pressed="false">1620</button></div>
+          </div>
+          <noscript><p>Enable JavaScript to try the perspective and switch photographs. The installation photographs also appear below.</p></noscript>
+        </section>
+        <section class="environment-design" id="historical-environments" aria-labelledby="environments-title"><div class="design-subheading"><h3 id="environments-title">Historical Environments</h3><p>Three scenes were developed from historical representations and information on the Museum of Copenhagen's website.</p></div><div class="environment-grid"><article><span class="eyebrow">4000 BCE</span><h4>Woodland &amp; a hut</h4><figure class="period-photo"><a href="assets/images/interest-point-4000-bce.png" target="_blank" rel="noopener" aria-label="View the full-size 4000 BCE installation photograph (opens in a new tab)"><img src="assets/images/interest-point-4000-bce.png" width="1312" height="886" alt="A visitor facing an information panel in the projected 4000 BCE woodland and hut environment." loading="lazy" decoding="async"><span class="photo-view-hint" aria-hidden="true">View full size +</span></a></figure><p>A calm environment centred on a hut, forest and the surrounding landscape.</p></article><article><span class="eyebrow">1130</span><h4>An early town</h4><figure class="period-photo"><a href="assets/images/interest-point-1130.png" target="_blank" rel="noopener" aria-label="View the full-size 1130 installation photograph (opens in a new tab)"><img src="assets/images/interest-point-1130.png" width="977" height="771" alt="A visitor at an interest point in the projected 1130 town environment, with buildings and wooden fences." loading="lazy" decoding="async"><span class="photo-view-hint" aria-hidden="true">View full size +</span></a></figure><p>Buildings, people and movement introduce a more populated historical environment.</p></article><article><span class="eyebrow">1620</span><h4>Streets &amp; city life</h4><figure class="period-photo"><a href="assets/images/interest-point-1620.png" target="_blank" rel="noopener" aria-label="View the full-size 1620 installation photograph (opens in a new tab)"><img src="assets/images/interest-point-1620.png" width="846" height="847" alt="A visitor reading an information panel in the projected 1620 streetscape, with a cobbled street and distant buildings." loading="lazy" decoding="async"><span class="photo-view-hint" aria-hidden="true">View full size +</span></a></figure><p>Closer architecture, streets and a dusty sunset distinguish the final period.</p></article></div></section>
+      </div>
+    </section>
+
+
+    <section class="document-section section-shell" id="results" aria-labelledby="results-title"><div class="document-heading"><p class="eyebrow">07 / Outcomes &amp; evaluation</p><h2 id="results-title">RESULTS.</h2></div><div class="document-copy"><p>The documented implementation combines body tracking, spatial trigger zones, three historical environments, point-based visitor classification and JSON records of interaction states.</p><h3>Evaluation</h3><p class="pending-content">Evaluation methods, measurements and findings are pending in this documentation.</p><h3>Limitations</h3><p class="pending-content">Study limitations and potential improvements will be added alongside the evaluation findings.</p></div></section>
+
+    <section class="document-section section-shell" id="showcase" aria-labelledby="showcase-title"><div class="document-heading"><p class="eyebrow">08 / The installation</p><h2 id="showcase-title">SHOWCASE<br>DEMO.</h2></div><div class="document-copy"><p>The installation brings the historical environments and position-based interaction together in a physical exhibition setting.</p><p>The photograph below shows a visitor exploring the projected 4000 BCE environment.</p></div><figure class="installation-figure"><a href="assets/images/installation-4000-bce.png" target="_blank" rel="noopener" aria-label="View the full-size installation photograph (opens in a new tab)"><img src="assets/images/installation-4000-bce.png" width="1362" height="876" alt="The physical installation in use: a visitor stands in front of a large projection showing the 4000 BCE woodland scene and hut." loading="lazy" decoding="async"><span class="photo-view-hint" aria-hidden="true">View full size +</span></a><figcaption>4000 BCE / The projected environment in the installation.</figcaption></figure><figure class="showcase-film" id="showcase-film" aria-labelledby="showcase-film-title"><h3 id="showcase-film-title">The full showcase.</h3><video controls playsinline preload="none" poster="assets/images/showcase-video-poster.jpg" width="1920" height="1080" aria-label="The Fourth Dimension, full installation showcase"><source src="assets/videos/showcase-full.mp4" type="video/mp4">Your browser does not support video playback. <a href="assets/videos/showcase-full.mp4">Open the showcase video.</a></video><figcaption>The complete installation showcase, including the three historical environments, movement and Interest Point interactions. <a href="assets/videos/showcase-full.mp4" target="_blank" rel="noopener">Open video in a new tab</a></figcaption></figure></section>
+
+    <section class="document-section section-shell" id="video" aria-labelledby="video-title"><div class="document-heading"><p class="eyebrow">09 / The experience in motion</p><h2 id="video-title">DEMO<br>VIDEO.</h2></div><div class="document-copy"><p>The full showcase recording is available at the end of the Showcase section.</p><p><a class="video-section-link" href="#showcase-film">Watch the full showcase <span aria-hidden="true">↗</span></a></p></div></section>
+  </main>
+  <footer class="site-footer"><a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>P707</a><span>THE FOURTH DIMENSION / 2026</span><nav aria-label="Footer navigation"><a href="#introduction">Project</a><a href="#design">System design</a><a href="#results">Results</a><a href="#top">Back to top +</a></nav><button type="button" class="secret-word-button" id="secret-word-button" aria-label="Open the secret word game" aria-haspopup="dialog" aria-controls="word-game" title="A little detour" disabled><span aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></button></footer>
+  <dialog class="word-game" id="word-game" aria-labelledby="word-game-title" aria-describedby="word-game-help">
+    <div class="word-game-heading"><h2 id="word-game-title">P707 Wordle.</h2><button type="button" id="word-game-close" aria-label="Close the word game">Close</button></div>
+    <p id="word-game-help">Guess the five-letter word in six tries.</p>
+    <div class="word-legend" aria-label="Letter feedback"><span><i class="word-correct" aria-hidden="true"></i>Correct spot</span><span><i class="word-present" aria-hidden="true"></i>Elsewhere</span><span><i class="word-absent" aria-hidden="true"></i>Not in word</span></div>
+    <div class="word-board" id="word-board" role="group" aria-label="Six guesses of five letters" tabindex="0"></div>
+    <p class="word-message" id="word-message" role="status" aria-live="polite" aria-atomic="true">Type a word to begin.</p>
+    <div class="word-keyboard" id="word-keyboard" role="group" aria-label="Word game keyboard"></div>
+    <div class="word-game-bottom"><span>Type, or use the keyboard above.</span><button type="button" id="word-game-new">New word</button></div>
+  </dialog>
+  <dialog class="script-reader" id="script-reader" aria-labelledby="script-reader-title">
+    <div class="script-reader-top"><p id="script-reader-context" class="eyebrow">Documented Unity script</p><button type="button" id="script-reader-close">Close</button></div>
+    <h2 id="script-reader-title"></h2><p id="script-reader-summary" class="script-reader-summary"></p><div id="script-reader-sections"></div>
+    <p class="script-reader-source">Explanations and original script figures from the Design and Implementation document.</p>
+  </dialog>
+</body>
+</html>
