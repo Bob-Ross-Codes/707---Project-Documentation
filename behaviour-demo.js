@@ -28,15 +28,15 @@
     section.dataset.profile=view.profile;
     section.dataset.information=view.detailed?'detailed':'concise';
     write(number,scoreText(view.score));
-    write(profile,view.profile==='hare'?'Hare':view.profile==='turtle'?'Turtle':'Boundary');
+    write(profile,view.profile==='hare'?'Hare':view.profile==='turtle'?'Turtle':'Undecided');
     write(wait,view.waitSeconds===null?'Choose a side':view.waitSeconds===0?'Immediate':`${view.waitSeconds} seconds`);
     slider.setAttribute('aria-valuetext',`${scoreText(view.score)} points, ${profile.textContent}${view.waitSeconds===null?'':`, detailed information ${view.waitSeconds===0?'immediately':`after ${view.waitSeconds} seconds`}`}`);
     write(clock,view.remaining===null?'—':clockText(view.remaining));
     clock.setAttribute('aria-label',view.remaining===null?'At the classification boundary':view.detailed?'Detailed information available':`${Math.ceil(view.remaining)} seconds until detailed information`);
     progress.value=view.progress;
-    write(title,view.detailed?'Detailed information':view.profile==='boundary'?'Classification boundary':'Concise information');
+    write(title,view.detailed?'Detailed information':view.profile==='boundary'?'Undecided at zero':'Concise information');
     if(view.profile==='boundary'){
-      write(explanation,'Zero is the boundary between the two profiles. Move the slider to a negative or positive score to explore the adaptation.');
+      write(explanation,'Zero is Undecided in the study. Move the slider to a negative or positive score to explore the adaptation.');
       write(feedback,'Zero is shown as the classification boundary.');
       write(progressText,'Choose a Hare or Turtle score to preview the IP.');
     }else if(view.profile==='turtle'){

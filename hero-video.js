@@ -6,7 +6,7 @@
   let visible=true,userPaused=motion.matches;
   video.muted=true;
   toggle.hidden=false;
-  function label(){toggle.textContent=video.paused?'Play background video':'Pause background video'}
+  function label(){toggle.textContent=video.paused?'Play preview video':'Pause preview video'}
   function sync(){
     if(userPaused||!visible||document.hidden){video.pause();label();return}
     video.play().then(label).catch(label);

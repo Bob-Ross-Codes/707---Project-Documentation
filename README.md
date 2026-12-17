@@ -1,6 +1,21 @@
-# The Fourth Dimension — P707 project documentation
+# The Fourth Dimension - P707 project documentation
 
-A static project documentation website following the structure in the supplied root `index` file: Introduction, Why This Project Was Made, About the Project, Problem Definition, Requirements, System Design, Results, Showcase Demo, and Demo Video. There is no build step. The video front page, interactive system diagram and visitor-score demonstration use bundled assets and browser JavaScript.
+## Research article update (17 December 2026)
+
+Updated to revision 5: the Results chapter now includes the closed laboratory, five-metre rear-projection setup, theme-only briefing and 20–30 minute sessions from Section 4.3.2. The summary and sampling limitations reflect the revised article; numerical results are unchanged. The linked PDF includes the completed abstract and revised acknowledgements. Existing layout and user-requested section removals are preserved.
+
+The main editorial source is `MED_707 (5).pdf`, bundled unchanged as `assets/documents/p707-research-article.pdf`. Concept and physical interaction follow Section 3; scoring and method follow Section 4; results and limitations follow Sections 5–7. The original design document remains the source for the script explorer and its code screenshots.
+
+The study score range is −5 to +3, capped after events and halved between periods. Negative period scores are Hare, positive scores Turtle, and zero Undecided. A visit label follows the majority of period labels. The website slider uses the same range; its existing score-dependent countdown is an illustrative interaction, not an article-reported reading threshold or a full scoring simulation.
+
+Results report N=20, mean SUS 82.0 (SD 9.6), 75% system–questionnaire agreement, and the original confusion matrix. The page explains the failure to identify questionnaire Turtles, the disagreement between kappa and AC1, unregistered returns, mismatched interaction scoring, sampling limitations and readability issues.
+
+All nine newly supplied PNG screenshots have web-size WebP copies at their original dimensions and quality 88, with captions, alternative text and full-size links. Three appear in Historical Environments and six in Showcase, alongside all four physical installation photographs. Original files in `IMG` are unchanged. Existing video, perspective, script-reader and word-game interactions are preserved.
+
+The PDF and WebP files use relative URLs for GitHub Pages. The preview server serves their corresponding MIME types. This workspace is the editable source; `COPY-WEBSITE-TO-REPO.cmd` copies it to the sibling GitHub repository. Publication remains a separate Git commit/push step.
+
+
+A static project documentation website following the structure in the supplied root `index` file: Introduction, Why This Project Was Made, About the Project, Problem Definition, System Design, Results, and Showcase Demo. There is no build step. The video front page, interactive system diagram and visitor-score demonstration use bundled assets and browser JavaScript.
 
 ## Preview
 
@@ -28,7 +43,7 @@ Every diagram component has a Read script button. The seven implementation compo
 
 The 14 original script figures are extracted unchanged from the document into `assets/images/script-snippets`. They appear beside the relevant explanations rather than in a separate gallery. Images keep their full aspect ratio and a minimum width equal to their original resolution; wide snippets scroll horizontally instead of shrinking the code on narrow screens. Each figure has descriptive alternative text and a link to its full-size image. The document's partial snippets are preserved as supplied.
 
-The front page uses a full-screen, muted showcase montage behind the title. A 40% black overlay covers the frame, with an additional gradient making the left side darker. The title and header use cream white text. The background has a play/pause button, pauses offscreen or in hidden tabs, and starts paused for reduced-motion preferences. A poster extracted from the first shot remains visible while loading or if autoplay is unavailable. The full-length video is embedded with sound and native controls at the bottom of Showcase; the Demo Video chapter links directly to it.
+The front page places the title on the left and a muted showcase video in a separate panel on the right, with page padding on every side. The cream background and navy text match the rest of the site. The title and video frame are vertically centred in the viewport. The video uses a 5:4 landscape frame with a centred crop, and its controls sit below the preview. On narrow screens the video follows the title. Playback still pauses offscreen or in hidden tabs and starts paused for reduced-motion preferences. The full-length video is embedded with sound and native controls at the bottom of Showcase.
 
 ## Showcase video exports
 
@@ -72,15 +87,7 @@ The diagram and explanation use explicit grid row heights at each responsive bre
 
 Every main topic, including the front page and contents, has a minimum height of 100vh. Short chapters are centred vertically; longer chapters grow naturally. The fixed square stays hidden on the front page and contents, fades in at 01 Introduction, and then displays the active chapter number and short name. Returning above Introduction fades it out. It follows the reading position about a quarter of the way down the screen and tracks hash links, restored scroll positions and viewport/layout changes.
 
-The research focus reflects the project brief: classification of Hare and Turtle visitor profiles. No evaluation results are asserted. The index's placeholder evaluation content and limitations remain explicitly pending. Installation photographs have been added to the environment cards and Showcase, alongside the supplied showcase video. Other introductory/design content is grounded in the index, project brief and supplied Word document.
 
-## How behaviour affects points
-
-The three behaviours are dwell duration, exhibit revisit frequency and exhibition coverage. The cards describe the supplied Unity setup's entry bonus (+1), reading-completion bonus (+2), early-exit penalty (-3), and scene-exit penalty (-1 per skipped IP, for three available IPs). Revisit bonuses depend on the configured amount and cooldown, so the page does not invent a numeric revisit reward. Returning before the cooldown does not itself impose a revisit penalty.
-
-The interactive model uses the requested range of -3 to +5, adjustable in 0.01 increments. Negative scores are Hare; positive scores are Turtle. Zero is presented as a classification boundary rather than being assigned a new visitor type. A Hare's wait is `round(15 - 5 * score)` seconds: -3 gives 30 s, -2 gives 25 s, -1 gives 20 s, and -0.01 gives 15 s. A Turtle sees detailed information immediately.
-
-Entering the simulated IP starts the countdown. Changing scores during the visit preserves elapsed time and recalculates the remaining wait, including revealing detailed information immediately if the shorter threshold has already been reached. Leaving or resetting clears the visit. At zero, a new visit cannot be started, but an existing visit can still be left or reset. Timer completion changes the information preview without changing the selected score or classification. The earlier footer explanations and "One continuous visit" label have been removed from the demo. This is a website demonstration of the requested parameters, not a change to the Unity project.
 
 ## GitHub Pages
 

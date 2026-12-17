@@ -13,11 +13,9 @@
     why:['02','Motivation'],
     about:['03','About the project'],
     problem:['04','Problem definition'],
-    requirements:['05','Requirements'],
-    design:['06','System design'],
-    results:['07','Results'],
-    showcase:['08','Showcase'],
-    video:['09','Demo video']
+    design:['05','System design'],
+    results:['06','Results'],
+    showcase:['07','Showcase']
   };
   let currentId='',pendingFrame=0;
   // Keep the square mounted so CSS can animate it when chapter 01 is reached.

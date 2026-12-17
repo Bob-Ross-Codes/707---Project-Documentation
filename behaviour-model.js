@@ -3,7 +3,7 @@
   const clamp=(value,min,max)=>Math.max(min,Math.min(max,value));
   function modelFor(value){
     const parsed=Number(value);
-    const score=Math.round(clamp(Number.isFinite(parsed)?parsed:0,-3,5)*100)/100;
+    const score=Math.round(clamp(Number.isFinite(parsed)?parsed:0,-5,3)*100)/100;
     const profile=score<0?'hare':score>0?'turtle':'boundary';
     const waitSeconds=profile==='hare'?Math.round(15-5*score):profile==='turtle'?0:null;
     return {score,profile,waitSeconds};
